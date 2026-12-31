@@ -9,6 +9,7 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 import express from 'express';
+import { Request, Response } from 'express';
 import cors from 'cors';
 import { connection } from './mongodb/connection';
 import basicRouters from './routers/basic-calculator-router';
@@ -36,6 +37,10 @@ app.use('/api/basic-calculator', basicRouters);
 app.use('/api/bmi-calculator', bmiRouters);
 app.use('/api/ipv4-calculator', ipV4Routers);
 app.use('/api/user', userRouters);
+
+app.get("/", (_: Request, res: Response) => res.send("Express.js api is active"));
+app.get("/api", (_: Request, res: Response) => res.send("Express.js api routes is ready"));
+app.get("/api/v1", (_: Request, res: Response) => res.send("Express.js api version: 1.0.0"));
 
 if (process.env.NODE_ENV !== 'production') {
     connection.then(() => {
